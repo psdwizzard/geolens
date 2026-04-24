@@ -1,0 +1,216 @@
+{
+  "10": {
+    "inputs": {
+      "mode": "address",
+      "address": "1600 Pennsylvania Ave NW, Washington, DC",
+      "latitude": 38.8977,
+      "longitude": -77.0365,
+      "bbox_km": 1.0
+    },
+    "class_type": "GeoLensGeoInput",
+    "_meta": {
+      "title": "GeoLens Input"
+    }
+  },
+  "11": {
+    "inputs": {
+      "query": [
+        "10",
+        0
+      ]
+    },
+    "class_type": "GeoLensGeocode",
+    "_meta": {
+      "title": "GeoLens Geocode"
+    }
+  },
+  "12": {
+    "inputs": {
+      "query": [
+        "11",
+        0
+      ],
+      "provider": "mapbox",
+      "tile_size": 1024
+    },
+    "class_type": "GeoLensSatelliteFetch",
+    "_meta": {
+      "title": "GeoLens Satellite Fetch"
+    }
+  },
+  "14": {
+    "inputs": {
+      "model": "ema_vae_fp16.safetensors",
+      "device": "cuda:0",
+      "encode_tiled": true,
+      "encode_tile_size": 1024,
+      "encode_tile_overlap": 128,
+      "decode_tiled": true,
+      "decode_tile_size": 1024,
+      "decode_tile_overlap": 128,
+      "tile_debug": "false",
+      "offload_device": "cpu",
+      "cache_model": false
+    },
+    "class_type": "SeedVR2LoadVAEModel",
+    "_meta": {
+      "title": "SeedVR2 (Down)Load VAE Model"
+    }
+  },
+  "15": {
+    "inputs": {
+      "model": "seedvr2_ema_7b_fp16.safetensors",
+      "device": "cuda:0",
+      "blocks_to_swap": 36,
+      "swap_io_components": false,
+      "offload_device": "cpu",
+      "cache_model": false,
+      "attention_mode": "sdpa"
+    },
+    "class_type": "SeedVR2LoadDiTModel",
+    "_meta": {
+      "title": "SeedVR2 (Down)Load DiT Model"
+    }
+  },
+  "16": {
+    "inputs": {
+      "image": [
+        "12",
+        0
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "Get Image Size"
+    }
+  },
+  "17": {
+    "inputs": {
+      "operation": "max",
+      "int_1": [
+        "16",
+        0
+      ],
+      "int_2": [
+        "16",
+        1
+      ]
+    },
+    "class_type": "CyclistMathInt",
+    "_meta": {
+      "title": "Int Math"
+    }
+  },
+  "18": {
+    "inputs": {
+      "int_a": [
+        "17",
+        0
+      ],
+      "float_b": 3
+    },
+    "class_type": "Multiply Int Float (JPS)",
+    "_meta": {
+      "title": "Multiply Int Float (JPS)"
+    }
+  },
+  "19": {
+    "inputs": {
+      "value": 1
+    },
+    "class_type": "easy int",
+    "_meta": {
+      "title": "Batch Size"
+    }
+  },
+  "20": {
+    "inputs": {
+      "seed": 42,
+      "resolution": [
+        "18",
+        0
+      ],
+      "max_resolution": [
+        "18",
+        0
+      ],
+      "batch_size": [
+        "19",
+        0
+      ],
+      "uniform_batch_size": false,
+      "color_correction": "lab",
+      "temporal_overlap": 0,
+      "prepend_frames": 0,
+      "input_noise_scale": 0,
+      "latent_noise_scale": 0,
+      "offload_device": "cpu",
+      "enable_debug": false,
+      "image": [
+        "12",
+        0
+      ],
+      "dit": [
+        "15",
+        0
+      ],
+      "vae": [
+        "14",
+        0
+      ]
+    },
+    "class_type": "SeedVR2VideoUpscaler",
+    "_meta": {
+      "title": "SeedVR2 Video Upscaler (v2.5.24)"
+    }
+  },
+  "21": {
+    "inputs": {
+      "image": [
+        "20",
+        0
+      ],
+      "meta_in": [
+        "12",
+        1
+      ]
+    },
+    "class_type": "GeoLensMetadataPassThrough",
+    "_meta": {
+      "title": "GeoLens Metadata Pass Through"
+    }
+  },
+  "22": {
+    "inputs": {
+      "image_original": [
+        "12",
+        0
+      ],
+      "image_upscaled": [
+        "21",
+        0
+      ],
+      "meta": [
+        "21",
+        1
+      ]
+    },
+    "class_type": "GeoLensPinOverlayUI",
+    "_meta": {
+      "title": "GeoLens Result"
+    }
+  },
+  "23": {
+    "inputs": {
+      "filename_prefix": "GeoLens\\SeedVR2_3x",
+      "images": [
+        "20",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Upscaled Image"
+    }
+  }
+}

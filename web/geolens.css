@@ -1,0 +1,93 @@
+.geolens-result {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) 260px;
+  gap: 14px;
+  padding: 10px;
+  color: #e9f2ec;
+  background: linear-gradient(145deg, #0d1712, #18291f 62%, #253723);
+  border: 1px solid rgba(197, 225, 192, 0.22);
+  border-radius: 12px;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.geolens-compare {
+  position: relative;
+  overflow: hidden;
+  min-height: 280px;
+  border-radius: 10px;
+  background: #07100b;
+}
+
+.geolens-compare img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+}
+
+.geolens-upscaled {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 50% 0 0);
+}
+
+.geolens-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  background: #f2f7d8;
+  box-shadow: 0 0 16px rgba(242, 247, 216, 0.8);
+  cursor: ew-resize;
+}
+
+.geolens-pin {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border: 2px solid #fff8dc;
+  border-radius: 50%;
+  background: #e2432f;
+  box-shadow: 0 0 0 3px rgba(226, 67, 47, 0.3);
+  pointer-events: none;
+}
+
+.geolens-panel {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.geolens-panel h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.geolens-panel dl {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 6px 10px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.geolens-panel dt {
+  color: #a9b9ad;
+}
+
+.geolens-panel dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .geolens-result {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "21": {
+    "inputs": {
+      "rgthree_comparer": {
+        "images": [
+          {
+            "name": "A",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_udaxi_00023_.png&type=temp&subfolder=&rand=0.4771289525179928"
+          },
+          {
+            "name": "B",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_udaxi_00024_.png&type=temp&subfolder=&rand=0.8401253938862959"
+          }
+        ]
+      },
+      "image_a": [
+        "50:44",
+        0
+      ],
+      "image_b": [
+        "46",
+        0
+      ]
+    },
+    "class_type": "Image Comparer (rgthree)",
+    "_meta": {
+      "title": "Comparer"
+    }
+  },
+  "46": {
+    "inputs": {
+      "image": "pasted/image (503).png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "50:42": {
+    "inputs": {
+      "filename_prefix": "Map\\Lab_3x",
+      "images": [
+        "50:44",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "50:38": {
+    "inputs": {
+      "model": "ema_vae_fp16.safetensors",
+      "device": "cuda:0",
+      "encode_tiled": true,
+      "encode_tile_size": 1024,
+      "encode_tile_overlap": 128,
+      "decode_tiled": true,
+      "decode_tile_size": 1024,
+      "decode_tile_overlap": 128,
+      "tile_debug": "false",
+      "offload_device": "cpu",
+      "cache_model": false
+    },
+    "class_type": "SeedVR2LoadVAEModel",
+    "_meta": {
+      "title": "SeedVR2 (Down)Load VAE Model"
+    }
+  },
+  "50:45": {
+    "inputs": {
+      "value": 1
+    },
+    "class_type": "easy int",
+    "_meta": {
+      "title": "Int"
+    }
+  },
+  "50:44": {
+    "inputs": {
+      "seed": 42,
+      "resolution": [
+        "50:48",
+        0
+      ],
+      "max_resolution": [
+        "50:48",
+        0
+      ],
+      "batch_size": [
+        "50:45",
+        0
+      ],
+      "uniform_batch_size": false,
+      "color_correction": "lab",
+      "temporal_overlap": 0,
+      "prepend_frames": 0,
+      "input_noise_scale": 0,
+      "latent_noise_scale": 0,
+      "offload_device": "cpu",
+      "enable_debug": false,
+      "image": [
+        "50:47",
+        0
+      ],
+      "dit": [
+        "50:49",
+        0
+      ],
+      "vae": [
+        "50:38",
+        0
+      ]
+    },
+    "class_type": "SeedVR2VideoUpscaler",
+    "_meta": {
+      "title": "SeedVR2 Video Upscaler (v2.5.24)"
+    }
+  },
+  "50:43": {
+    "inputs": {
+      "image": [
+        "46",
+        0
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "Get Image Size"
+    }
+  },
+  "50:48": {
+    "inputs": {
+      "int_a": [
+        "50:41",
+        0
+      ],
+      "float_b": 3
+    },
+    "class_type": "Multiply Int Float (JPS)",
+    "_meta": {
+      "title": "Multiply Int Float (JPS)"
+    }
+  },
+  "50:49": {
+    "inputs": {
+      "model": "seedvr2_ema_7b_fp16.safetensors",
+      "device": "cuda:0",
+      "blocks_to_swap": 36,
+      "swap_io_components": false,
+      "offload_device": "cpu",
+      "cache_model": false,
+      "attention_mode": "sdpa"
+    },
+    "class_type": "SeedVR2LoadDiTModel",
+    "_meta": {
+      "title": "SeedVR2 (Down)Load DiT Model"
+    }
+  },
+  "50:41": {
+    "inputs": {
+      "operation": "max",
+      "int_1": [
+        "50:43",
+        0
+      ],
+      "int_2": [
+        "50:43",
+        1
+      ]
+    },
+    "class_type": "CyclistMathInt",
+    "_meta": {
+      "title": "Int Math"
+    }
+  },
+  "50:47": {
+    "inputs": {
+      "image": [
+        "46",
+        0
+      ],
+      "alpha": [
+        "46",
+        1
+      ]
+    },
+    "class_type": "JoinImageWithAlpha",
+    "_meta": {
+      "title": "Join Image with Alpha"
+    }
+  }
+}
